@@ -1,6 +1,13 @@
-# Musify for macOS
+# MusifyForMAC
 
-A native **Swift 6 + SwiftUI + AppKit + AVFoundation + GRDB** music streaming and offline desktop music workstation for macOS 13 Ventura and newer, featuring a bold **Neobrutalism** interface and full feature parity with [gokadzev/Musify](https://github.com/gokadzev/Musify).
+A native **Swift 6 + SwiftUI + AppKit + AVFoundation + GRDB** music streaming and offline desktop music workstation for macOS 13 Ventura and newer, featuring a **Glassmorphism** interface and full feature parity with [gokadzev/Musify](https://github.com/gokadzev/Musify).
+
+## Download
+
+- **[Download MusifyForMAC.dmg (v1.0.0)](https://github.com/bhushanpawar/MusifyForMAC/releases/download/v1.0.0/MusifyForMAC.dmg)** — macOS 13 Ventura or newer
+- **[All Releases](https://github.com/bhushanpawar/MusifyForMAC/releases)**
+
+> Open `MusifyForMAC.dmg`, drag **MusifyForMAC.app** into **Applications**, and launch. (If macOS Gatekeeper warns on first launch for an ad-hoc signed build, right-click the app → **Open**.)
 
 ## Features
 
