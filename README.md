@@ -4,7 +4,8 @@ A native **Swift 6 + SwiftUI + AppKit + AVFoundation + GRDB** music streaming an
 
 ## Download
 
-- **[Download MusifyForMAC.dmg (v1.0.0)](https://github.com/bhushanpawar/MusifyForMAC/releases/download/v1.0.0/MusifyForMAC.dmg)** — macOS 13 Ventura or newer
+- **[Download MusifyForMAC.dmg (Direct Repo File)](./MusifyForMAC.dmg)**
+- **[Download MusifyForMAC.dmg (v1.0.0 Release)](https://github.com/bhushanpawar/MusifyForMAC/releases/download/v1.0.0/MusifyForMAC.dmg)** — macOS 13 Ventura or newer
 - **[All Releases](https://github.com/bhushanpawar/MusifyForMAC/releases)**
 
 > Open `MusifyForMAC.dmg`, drag **MusifyForMAC.app** into **Applications**, and launch. (If macOS Gatekeeper warns on first launch for an ad-hoc signed build, right-click the app → **Open**.)
