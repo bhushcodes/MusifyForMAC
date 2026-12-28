@@ -3,9 +3,10 @@
 **MusifyForMAC** is a native macOS music streaming and offline audio workstation built with **Swift 6**, **SwiftUI**, **AppKit**, **AVFoundation**, **GRDB (SQLite)**, and a **Glassmorphism** design system — recreating the full feature set of [gokadzev/Musify](https://github.com/gokadzev/Musify) natively for macOS.
 
 <p align="left">
+  <a href="https://bhushcodes.github.io/musifyformacwebsite/"><img src="https://img.shields.io/badge/OFFICIAL_SITE-FFE500?style=for-the-badge&logo=safari&logoColor=0D0D0D" alt="Official Website" /></a>
   <a href="https://github.com/bhushcodes/MusifyForMAC/releases/download/v1.0.0/MusifyForMAC.dmg"><img src="https://img.shields.io/badge/DOWNLOAD_DMG-A3FF12?style=for-the-badge&logo=apple&logoColor=0D0D0D" alt="Download DMG" /></a>
   <a href="./MusifyForMAC.dmg"><img src="https://img.shields.io/badge/DIRECT_DMG_(8.8_MB)-0D0D0D?style=for-the-badge&logo=apple&logoColor=FFFFFF" alt="Direct DMG" /></a>
-  <a href="https://onlychai.neocities.org/support?name=Bhushan%20Pawar&upi=7219678798%40yespop"><img src="https://img.shields.io/badge/SUPPORT_ONLYCHAI-FF6B00?style=for-the-badge&logo=buymeacoffee&logoColor=FFFFFF" alt="Support on OnlyChai" /></a>
+  <a href="https://onlychai.neocities.org/support?name=Bhushan%20Pawar&upi=7219678798%40yespop#"><img src="https://img.shields.io/badge/SUPPORT_ONLYCHAI-FF6B00?style=for-the-badge&logo=buymeacoffee&logoColor=FFFFFF" alt="Support on OnlyChai" /></a>
   <a href="https://instagram.com/bhushverse"><img src="https://img.shields.io/badge/@bhushverse-FF4FD8?style=for-the-badge&logo=instagram&logoColor=FFFFFF" alt="Instagram @bhushverse" /></a>
 </p>
 

@@ -210,6 +210,35 @@ public struct AboutView: View {
                 }
 
                 NeoCard(borderWidth: 2, shadowOffset: 4, padding: 16) {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("LINKS & SUPPORT").font(NeoFont.technical(12, weight: .bold))
+                        HStack(spacing: 10) {
+                            NeoButton("Official Website", icon: "globe", color: NeoColor.skyBlue) {
+                                if let url = URL(string: "https://bhushcodes.github.io/musifyformacwebsite/") {
+                                    NSWorkspace.shared.open(url)
+                                }
+                            }
+                            NeoButton("Instagram @bhushverse", icon: "camera.fill", color: NeoColor.coral) {
+                                if let url = URL(string: "https://instagram.com/bhushverse") {
+                                    NSWorkspace.shared.open(url)
+                                }
+                            }
+                            NeoButton("Support (OnlyChai)", icon: "cup.and.saucer.fill", color: NeoColor.electricYellow) {
+                                if let url = URL(string: "https://onlychai.neocities.org/support?name=Bhushan%20Pawar&upi=7219678798%40yespop#") {
+                                    NSWorkspace.shared.open(url)
+                                }
+                            }
+                            NeoButton("GitHub @bhushcodes", icon: "chevron.left.forwardslash.chevron.right", color: NeoColor.limeGreen) {
+                                if let url = URL(string: "https://github.com/bhushcodes/MusifyForMAC") {
+                                    NSWorkspace.shared.open(url)
+                                }
+                            }
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+
+                NeoCard(borderWidth: 2, shadowOffset: 4, padding: 16) {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("KEYBOARD SHORTCUTS").font(NeoFont.technical(12, weight: .bold))
                         shortcutRow("Space", "Play / Pause")
