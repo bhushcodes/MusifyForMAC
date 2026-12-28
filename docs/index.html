@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MusifyForMAC — Native macOS Music Streaming & Offline Player</title>
+  <meta name="description" content="MusifyForMAC is a native Swift 6 + SwiftUI + AVFoundation macOS music streaming and offline player with Glassmorphism UI, Spotify & Apple Music playlist sync, 10-band EQ, and synced lyrics." />
+  <link rel="icon" type="image/png" href="assets/AppIcon.png" />
+  <link rel="apple-touch-icon" href="assets/AppIcon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/AppIcon.png" alt="MusifyForMAC Icon" />
+        <span>Musify<span class="brand-accent">ForMAC</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#preview">Preview</a>
+        <a href="#features">Features</a>
+        <a href="#shortcuts">Shortcuts</a>
+        <a href="#download">Download</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://instagram.com/bhushverse" target="_blank" rel="noopener" class="glass-btn glass-btn-sm glass-btn-coral" aria-label="Instagram @bhushverse">
+          IG @bhushverse
+        </a>
+        <a href="https://github.com/bhushcodes" target="_blank" rel="noopener" class="glass-btn glass-btn-sm" aria-label="GitHub @bhushcodes">
+          GH @bhushcodes
+        </a>
+        <button id="themeToggle" class="glass-btn glass-btn-sm" type="button">LIGHT MODE</button>
+        <a href="https://github.com/bhushcodes/MusifyForMAC/releases/download/v1.0.0/MusifyForMAC.dmg" class="glass-btn glass-btn-sm glass-btn-primary">
+          ↓ DMG
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero + Interactive Preview -->
+    <section id="preview" class="section hero">
+      <div class="badge-row">
+        <span class="glass-badge badge-cyan">NATIVE macOS 13+</span>
+        <span class="glass-badge badge-violet">SWIFT 6 + SWIFTUI</span>
+        <span class="glass-badge badge-mint">GLASSMORPHISM UI</span>
+        <span class="glass-badge badge-coral">GPL-3.0 OPEN SOURCE</span>
+      </div>
+
+      <h1 class="hero-title">
+        MUSIC STREAMING.<br />
+        <span class="grad-text">FROSTED GLASS.</span> NATIVE MAC.
+      </h1>
+
+      <p class="hero-subtitle">
+        <strong>MusifyForMAC</strong> recreates the full Musify experience in native Swift 6 —
+        with YouTube &amp; YouTube Music streaming, Spotify &amp; Apple Music playlist sync,
+        10-band CoreAudio EQ, synced lyrics, offline downloads, and local network sync.
+      </p>
+
+      <div class="hero-cta">
+        <a href="https://github.com/bhushcodes/MusifyForMAC/releases/download/v1.0.0/MusifyForMAC.dmg" class="glass-btn glass-btn-primary">
+          ↓ Download MusifyForMAC.dmg (v1.0.0)
+        </a>
+        <a href="https://github.com/bhushcodes/MusifyForMAC" target="_blank" rel="noopener" class="glass-btn">
+          ★ View on GitHub (@bhushcodes)
+        </a>
+        <a href="https://instagram.com/bhushverse" target="_blank" rel="noopener" class="glass-btn glass-btn-coral">
+          Instagram @bhushverse
+        </a>
+      </div>
+
+      <!-- Interactive Glassmorphism App Simulator -->
+      <div class="glass-panel sim-window">
+        <div class="sim-titlebar">
+          <div class="traffic-lights">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--text-muted);">MusifyForMAC — Interactive Preview</span>
+          <span class="glass-badge badge-mint">v1.0.0</span>
+        </div>
+
+        <div class="sim-body">
+          <aside class="sim-sidebar">
+            <button class="sim-tab active" data-tab="home" type="button">Home &amp; Queue</button>
+            <button class="sim-tab" data-tab="sync" type="button">Spotify / Apple Sync</button>
+            <button class="sim-tab" data-tab="eq" type="button">10-Band Equalizer</button>
+          </aside>
+          <div id="simContent" class="sim-content"></div>
+        </div>
+
+        <div class="sim-playerbar">
+          <div>
+            <div id="simNowTitle" style="font-weight:700;font-size:0.95rem;">Blinding Lights</div>
+            <div id="simNowArtist" style="color:var(--text-muted);font-size:0.78rem;">The Weeknd</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button id="simPrevBtn" class="glass-btn glass-btn-sm" type="button">⏮ Prev</button>
+            <button id="simPlayBtn" class="glass-btn glass-btn-sm glass-btn-primary" type="button">▶ Play</button>
+            <button id="simNextBtn" class="glass-btn glass-btn-sm" type="button">Next ⏭</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <h2 class="section-heading">Built as a Native Mac Workstation</h2>
+      <p class="section-sub">Every feature from the original Musify, engineered natively with AVFoundation, CoreAudio, GRDB SQLite, and Network.framework.</p>
+
+      <div class="features-grid">
+        <div class="glass-panel feature-card">
+          <div class="feature-icon">🎵</div>
+          <h3>YouTube &amp; YT Music</h3>
+          <p>Instant search, suggestions, artist discographies, curated global charts, and direct audio-only streaming.</p>
+        </div>
+        <div class="glass-panel feature-card">
+          <div class="feature-icon">🔄</div>
+          <h3>Spotify &amp; Apple Music Sync</h3>
+          <p>Paste any public Spotify or Apple Music playlist URL to copy tracks, artwork, and title into MusifyForMAC and re-sync anytime.</p>
+        </div>
+        <div class="glass-panel feature-card">
+          <div class="feature-icon">🎚️</div>
+          <h3>10-Band CoreAudio EQ</h3>
+          <p>Real-time AVAudioUnitEQ processing with 10 built-in presets, Bass Boost, and custom SQLite-persisted presets.</p>
+        </div>
+        <div class="glass-panel feature-card">
+          <div class="feature-icon">💬</div>
+          <h3>Synced LRC Lyrics</h3>
+          <p>Automatic synced &amp; plain lyrics via LRCLIB and lyrics.ovh with click-to-seek and manual lyrics editing.</p>
+        </div>
+        <div class="glass-panel feature-card">
+          <div class="feature-icon">💾</div>
+          <h3>Local Music &amp; Offline</h3>
+          <p>Import MP3, FLAC, WAV, AAC, M4A, ALAC, and AIFF with security-scoped folder bookmarks and offline downloads.</p>
+        </div>
+        <div class="glass-panel feature-card">
+          <div class="feature-icon">📻</div>
+          <h3>Radio, Stats &amp; LAN Sync</h3>
+          <p>20+ curated radio stations, Radio Browser search, Time Machine &amp; Wrapped recaps, SponsorBlock, and encrypted LAN sync.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keyboard Shortcuts -->
+    <section id="shortcuts" class="section">
+      <h2 class="section-heading">macOS Keyboard Shortcuts</h2>
+      <p class="section-sub">Control playback, mini-player, and navigation without leaving your keyboard.</p>
+      <div class="shortcuts-grid">
+        <div class="glass-panel shortcut-item"><span>Play / Pause</span><kbd>Space</kbd></div>
+        <div class="glass-panel shortcut-item"><span>Previous Track</span><kbd>⌘ + ←</kbd></div>
+        <div class="glass-panel shortcut-item"><span>Next Track</span><kbd>⌘ + →</kbd></div>
+        <div class="glass-panel shortcut-item"><span>Mini-Player</span><kbd>⌘ + ⇧ + M</kbd></div>
+        <div class="glass-panel shortcut-item"><span>Close Overlay</span><kbd>Esc</kbd></div>
+        <div class="glass-panel shortcut-item"><span>Media Keys</span><kbd>▶ / ⏭ / ⏮</kbd></div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section id="download" class="section">
+      <div class="glass-panel download-box">
+        <div style="flex:1;min-width:260px;">
+          <span class="glass-badge badge-mint">v1.0.0 • APPLE SILICON &amp; macOS 13+</span>
+          <h2 class="section-heading" style="margin-top:10px;">Download MusifyForMAC</h2>
+          <p style="color:var(--text-muted);">Open <strong>MusifyForMAC.dmg</strong>, drag <strong>MusifyForMAC.app</strong> into Applications, and launch. If Gatekeeper prompts on first launch, right-click → Open.</p>
+          <div class="code-snippet">git clone https://github.com/bhushcodes/MusifyForMAC.git &amp;&amp; cd MusifyForMAC &amp;&amp; ./scripts/build_app_and_dmg.sh</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a href="https://github.com/bhushcodes/MusifyForMAC/releases/download/v1.0.0/MusifyForMAC.dmg" class="glass-btn glass-btn-primary">
+            ↓ Download MusifyForMAC.dmg
+          </a>
+          <a href="https://github.com/bhushcodes/MusifyForMAC/releases" target="_blank" rel="noopener" class="glass-btn">
+            View GitHub Releases
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="glass-panel footer-inner">
+      <div>
+        <strong>MusifyForMAC</strong> • Built by <strong>Bhushan Pawar</strong> • GPL-3.0 License
+      </div>
+      <div class="social-links">
+        <a href="https://instagram.com/bhushverse" target="_blank" rel="noopener" class="glass-btn glass-btn-sm glass-btn-coral">
+          Instagram @bhushverse
+        </a>
+        <a href="https://github.com/bhushcodes" target="_blank" rel="noopener" class="glass-btn glass-btn-sm">
+          GitHub @bhushcodes
+        </a>
+        <a href="https://github.com/bhushcodes/MusifyForMAC" target="_blank" rel="noopener" class="glass-btn glass-btn-sm glass-btn-primary">
+          Source Repo
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
