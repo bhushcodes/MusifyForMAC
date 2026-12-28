@@ -1,52 +1,134 @@
 # MusifyForMAC
 
-A native **Swift 6 + SwiftUI + AppKit + AVFoundation + GRDB** music streaming and offline desktop music workstation for macOS 13 Ventura and newer, featuring a **Glassmorphism** interface and full feature parity with [gokadzev/Musify](https://github.com/gokadzev/Musify).
+**MusifyForMAC** is a native macOS music streaming and offline audio workstation built with **Swift 6**, **SwiftUI**, **AppKit**, **AVFoundation**, **GRDB (SQLite)**, and a **Glassmorphism** design system — recreating the full feature set of [gokadzev/Musify](https://github.com/gokadzev/Musify) natively for macOS.
 
-## Download
+<p align="left">
+  <a href="https://github.com/bhushcodes/MusifyForMAC/releases/download/v1.0.0/MusifyForMAC.dmg"><img src="https://img.shields.io/badge/DOWNLOAD_DMG-A3FF12?style=for-the-badge&logo=apple&logoColor=0D0D0D" alt="Download DMG" /></a>
+  <a href="./MusifyForMAC.dmg"><img src="https://img.shields.io/badge/DIRECT_DMG_(8.8_MB)-0D0D0D?style=for-the-badge&logo=apple&logoColor=FFFFFF" alt="Direct DMG" /></a>
+  <a href="https://onlychai.neocities.org/support?name=Bhushan%20Pawar&upi=7219678798%40yespop"><img src="https://img.shields.io/badge/SUPPORT_ONLYCHAI-FF6B00?style=for-the-badge&logo=buymeacoffee&logoColor=FFFFFF" alt="Support on OnlyChai" /></a>
+  <a href="https://instagram.com/bhushverse"><img src="https://img.shields.io/badge/@bhushverse-FF4FD8?style=for-the-badge&logo=instagram&logoColor=FFFFFF" alt="Instagram @bhushverse" /></a>
+</p>
 
-- **[Download MusifyForMAC.dmg (Direct Repo File)](./MusifyForMAC.dmg)**
-- **[Download MusifyForMAC.dmg (v1.0.0 Release)](https://github.com/bhushanpawar/MusifyForMAC/releases/download/v1.0.0/MusifyForMAC.dmg)** — macOS 13 Ventura or newer
-- **[All Releases](https://github.com/bhushanpawar/MusifyForMAC/releases)**
+<p align="left">
+  <img src="https://img.shields.io/badge/macOS-13.0%2B-0D0D0D?style=flat-square&logo=apple&logoColor=FFFFFF" alt="macOS 13+" />
+  <img src="https://img.shields.io/badge/Swift-6.0-2979FF?style=flat-square&logo=swift&logoColor=FFFFFF" alt="Swift 6" />
+  <img src="https://img.shields.io/badge/Version-1.0.0-00F0FF?style=flat-square" alt="Version 1.0.0" />
+  <img src="https://img.shields.io/badge/License-GPL--3.0-FFE500?style=flat-square" alt="GPL-3.0" />
+</p>
 
-> Open `MusifyForMAC.dmg`, drag **MusifyForMAC.app** into **Applications**, and launch. (If macOS Gatekeeper warns on first launch for an ad-hoc signed build, right-click the app → **Open**.)
+Target platform: **macOS 13.0 (Ventura) and later** (Apple Silicon & Intel where supported).
 
-## Features
+---
 
-- **Neobrutalism Design System**: High-contrast electric palette, 2px–3px solid borders, crisp hard shadows, and tactile interactions across Light and Dark modes.
-- **Native Audio Engine**: `AVAudioEngine` + `AVAudioPlayerNode` for local/offline files with real-time 10-band `AVAudioUnitEQ`, `AVAudioUnitTimePitch`, sample-accurate seeking, and `AVPlayer` for remote HTTP/HLS streams.
-- **Music Providers**: YouTube & YouTube Music Innertube integration (search, suggestions, playlists, albums, artist profiles, related tracks), plus curated global playlists, albums, and 20+ internet radio stations.
-- **Local Music Library**: Import MP3, FLAC, WAV, AAC, M4A, ALAC, and AIFF files or folders with drag-and-drop, security-scoped bookmarks, and `AVAsset` metadata/artwork extraction.
-- **Playlist Management & Spotify CSV Import**: Create, duplicate, pin, folder-organize, share (`musify://playlist/...` base64url links), and import Spotify playlists from CSV without bypassing DRM.
-- **Offline Download Manager**: Download permitted tracks and playlists with progress, cancel, retry, delete, storage tracking, and cached SponsorBlock segments.
-- **Synced & Plain Lyrics**: LRCLIB synced LRC (`[mm:ss.xx]`, `[offset:ms]`, click-to-seek) + `lyrics.ovh` fallback, SQLite caching, and manual lyrics editing.
-- **10-Band Equalizer**: Real `AVAudioUnitEQ` with 10 built-in presets, Bass Boost, and custom preset persistence.
-- **Listening Recap (Time Machine & Wrapped)**: Real SQLite listening history with 30-second play qualification, genre distribution, monthly Time Machine, and annual Wrapped summary.
-- **macOS Integration**: `MPNowPlayingInfoCenter`, `MPRemoteCommandCenter` media keys, Menu Bar player, floating Mini-Player (`Cmd+Shift+M`), Full-Screen Player, and Launch at Login.
-- **Local Network Sync**: LAN peer discovery (UDP `53531`), 6-digit PIN pairing, AES-256-GCM encryption, and Lamport-clock CRDT merge.
+## Preview
 
-## Build & Run
+<p align="center">
+  <img src="./website/assets/musify-screenshot.jpg" alt="MusifyForMAC running on macOS" width="100%" />
+</p>
 
-```bash
-# Build and run tests
-swift test
+---
 
-# Run the app directly
-swift run Musify
+## Key Features
 
-# Build .app bundle and .dmg
-./scripts/build_app_and_dmg.sh
+- **Native Hybrid Audio Engine (`AudioEngine/` & `Playback/`)**
+  - Local and downloaded tracks play through `AVAudioEngine` -> `AVAudioPlayerNode` -> `AVAudioUnitEQ` -> `AVAudioUnitTimePitch` with sample-accurate seeking and CoreAudio output device selection (`AudioOutputDeviceManager`).
+  - Remote YouTube & Internet Radio streams play through `AVPlayer` with custom Innertube HTTP headers (`AVURLAssetHTTPHeaderFieldsKey`).
+  - Persistent queue management (add, play next, remove, reorder, clear, save queue as playlist, restore across restarts), Shuffle, Repeat (`none`, `all`, `one`), Sleep Timer, and **SponsorBlock** auto-skipping (`SponsorBlockService`).
+
+- **YouTube & YouTube Music Providers (`MusicSources/`)**
+  - Real Innertube integration (`YouTubeProvider` using `VISIONOS` / `IOS_PRODUCER` stream clients, and `YouTubeMusicProvider` using `WEB_REMIX`).
+  - Debounced auto-search, search suggestions, persistent search history, artist discographies (top songs, albums, singles/EPs, related artists), and curated global charts (`CuratedCatalog`).
+  - Optional public HTTP proxy fallback (`ProxyService`).
+
+- **Spotify & Apple Music Playlist Copy & Sync (`Playlists/SpotifyImportService.swift`)**
+  - Paste any public **Spotify** (`open.spotify.com/playlist/...`) or **Apple Music** (`music.apple.com/.../playlist/...`) playlist URL to copy its title, artwork, and tracks into MusifyForMAC.
+  - One-click **Sync** on any imported playlist (or **Sync All**) to re-fetch and update tracks from the source URL.
+  - Also supports `.csv` file import/paste and `musify://playlist/...` base64url share links (`PlaylistService`).
+
+- **10-Band CoreAudio Equalizer (`Equalizer/`)**
+  - Real-time `AVAudioUnitEQ` across 10 bands (`31Hz`–`16kHz`), Bass Boost, 10 built-in presets (`Flat`, `Rock`, `Pop`, `Jazz`, `Classical`, `Electronic`, `Hip-Hop`, `Acoustic`, `Vocal`, `Bass Boost`), custom preset saving, and Reset.
+
+- **Synced Lyrics & Offline Downloads (`Lyrics/` & `Downloads/`)**
+  - Fetches synced LRC (`[mm:ss.xx]`, `[offset:ms]`, click-to-seek) and plain lyrics from **LRCLIB** and **lyrics.ovh**, cached in SQLite with a built-in manual lyrics editor.
+  - Download permitted tracks and playlists for offline playback with progress, cancel, retry, delete, storage tracking, and cached SponsorBlock segments.
+
+- **Local Music Library (`Library/LocalLibraryService.swift`)**
+  - Import MP3, FLAC, WAV, AAC, M4A, ALAC, and AIFF files or folders via native `NSOpenPanel` or drag-and-drop.
+  - Extracts embedded `AVAsset` metadata & artwork and persists folder access with security-scoped bookmarks.
+
+- **Radio, Listening Recap & LAN Sync (`Radio/`, `Statistics/`, `Synchronization/`)**
+  - 20+ curated radio stations plus live **Radio Browser** directory search and favorites.
+  - Real SQLite **Listening Recap** (30-second play qualification), genre distribution, monthly **Time Machine**, and **Wrapped** summary.
+  - Serverless **Local Network Sync** with UDP `53531` discovery, 6-digit PIN pairing, AES-256-GCM encryption, and Lamport-clock CRDT merge.
+
+- **macOS System Integration (`macOSIntegration/` & `MusifyApp.swift`)**
+  - `MPNowPlayingInfoCenter` metadata & `MPRemoteCommandCenter` media keys.
+  - Menu bar player (`MenuBarExtra`), floating **Mini-Player** (`Cmd+Shift+M`), **Full-Screen Player**, Launch at Login (`SMAppService`), and native keyboard shortcuts (`Space`, `Cmd+Left`, `Cmd+Right`, `Esc`).
+
+---
+
+## Architecture
+
+```
+Sources/
+├── MusifyCore/                # Core library (testable via swift test)
+│   ├── App/                   # AppContainer dependency injection & bootstrap
+│   ├── AudioEngine/           # AVAudioEngine + AVPlayer hybrid playback & CoreAudio devices
+│   ├── Core/                  # AppLogger, TimeFormatter, StringNormalizer
+│   ├── Database/              # GRDB SQLite WAL schema & migrations (v1 + v2)
+│   ├── DesignSystem/          # Glassmorphism theme, tokens, Neo* components
+│   ├── Downloads/             # DownloadManager & offline storage
+│   ├── Equalizer/             # 10-band AVAudioUnitEQ & presets
+│   ├── Library/               # LocalLibraryService, security-scoped bookmarks, metadata
+│   ├── Lyrics/                # LRCParser, LRCLIB, lyrics.ovh, SQLite cache
+│   ├── Models/                # Track, Playlist, Artist, Album, Radio, Lyrics, Stats, Sync
+│   ├── MusicSources/          # MusicProvider, ProviderManager, YouTube, YTMusic, CuratedCatalog
+│   ├── Networking/            # ProxyService
+│   ├── Playback/              # PlaybackCoordinator, SponsorBlockService
+│   ├── Playlists/             # PlaylistService, Spotify & Apple Music Sync/Import
+│   ├── Radio/                 # RadioService & Radio Browser client
+│   ├── Repositories/          # Track, Playlist, Radio, Settings GRDB repositories
+│   ├── Resources/             # AppIcon.icns, AppIcon.png, bundled SpaceGrotesk/Inter/JetBrainsMono
+│   ├── Statistics/            # ListeningStatsService, Time Machine & Wrapped
+│   ├── Synchronization/       # LocalSyncService (UDP discovery, AES-256-GCM, CRDT)
+│   ├── Views/                 # MainShellView, PersistentPlayerBar, all feature & overlay views
+│   └── macOSIntegration/      # NowPlayingService (MPNowPlayingInfoCenter & media keys)
+└── Musify/                    # @main SwiftUI app target (WindowGroup, Mini-Player, MenuBarExtra)
+Tests/
+└── MusifyTests/               # XCTest suites (Audio, DB, Library, Sync, Lyrics, Live YouTube)
+scripts/
+└── build_app_and_dmg.sh       # Builds, signs, and packages MusifyForMAC.app & MusifyForMAC.dmg
 ```
 
-## Keyboard Shortcuts
+---
 
-| Shortcut | Action |
-|---|---|
-| `Space` | Play / Pause |
-| `Cmd + Left` | Previous Track |
-| `Cmd + Right` | Next Track |
-| `Cmd + Shift + M` | Open Mini-Player |
-| `Escape` | Close Full-Screen Overlay |
+## Build, Test & Installation
 
-## License
+### Requirements
+- macOS 13.0+
+- Swift 6 toolchain (Xcode 16+ or Apple Command Line Tools)
 
-Licensed under **GNU General Public License v3.0 (GPL-3.0)**. See [LICENSE](LICENSE).
+### Run Tests
+```bash
+swift test
+```
+
+### Build `.app` Bundle & `.dmg` Installer
+```bash
+chmod +x scripts/build_app_and_dmg.sh
+./scripts/build_app_and_dmg.sh
+```
+The signed application bundle and DMG are generated at:
+- `.build/release/MusifyForMAC.app`
+- `.build/release/MusifyForMAC.dmg`
+
+### Install
+1. Download [`MusifyForMAC.dmg`](https://github.com/bhushcodes/MusifyForMAC/releases/download/v1.0.0/MusifyForMAC.dmg) (or open `.build/release/MusifyForMAC.dmg`).
+2. Drag **MusifyForMAC.app** into **Applications**.
+3. Launch **MusifyForMAC** from Applications (if Gatekeeper prompts on an ad-hoc signed build, right-click → **Open**).
+
+---
+
+**Product Name:** `MusifyForMAC`  
+**Bundle Identifier:** `com.musifyformac.macos`  
+**License:** GPL-3.0
