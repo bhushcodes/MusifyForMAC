@@ -23,7 +23,7 @@ Target platform: **macOS 13.0 (Ventura) and later** (Apple Silicon & Intel where
 ## Preview
 
 <p align="center">
-  <img src="./website/assets/musify-screenshot.jpg" alt="MusifyForMAC running on macOS" width="100%" />
+  <img src="./docs/assets/musify-screenshot.jpg" alt="MusifyForMAC running on macOS" width="100%" />
 </p>
 
 ---
